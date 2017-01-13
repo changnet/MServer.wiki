@@ -1,10 +1,30 @@
 # 唯一id
 
+游戏中有多个场景需要用到唯一id：
 * rpc回调id
 * 道具id
 * 对象句柄
-* 玩家唯一id生成
+* 玩家唯一id
 * 邮件、充值唯一自增id
+* 公会id
+
+|           | 持久化  | 服务器 | 应用服务器  | lua限制 |  数字  | 增长  |
+| --------- |:------:|:------:|:----------:|:-------:|:------:|:----:|
+| rpc id    | NO     | NO     | BETTER     | NO      | BETTER | NO   |
+| handle    | NO     | NO     | BETTER     | YES     | BETTER | NO   |
+| mail id   | YES    | YES    | NO         | YES     | YES    | YES  |
+| item id   | YES    | YES    | NO         | YES     | BETTER | NO   |
+| order id  | YES    | YES    | NO         | NO      | YES    | YES  |
+| player id | YES    | YES    | NO         | YES     | BETTER | NO   |
+
+
+* 持久化：是否需要存库。如果需要，此id通常作primary key
+* 服务器: 是否需要保持两个服务器之间唯一。全服或者跨服战时需要。
+* 应用服务器：是否需要保持两个应用服务器之间唯一。服务器之前通信需要。
+* lua限制：lua是否能处理此类型数据。一般指int64.
+* 数字：是否只能是数字。
+* 增长：值的大小是否只能由小到大
+
 
 1. UUID长达128bit，lua只能用字符串表示，只可用于道具id
 2. Mongo object id是96bit，lua只能用字符串表示，只可用于道具id
@@ -13,3 +33,22 @@
 来判断玩家是否已收取此邮件或发放此笔充值，采用 时间戳+计数 的方式。32bit时间戳+16位计数。
 每秒可发65535封邮件或者65535笔充值，这对于游戏来说已经满足业务要求。并且48bit大小可由
 lua表示(包括lua5.1)
+
+qiyao:
+1. actorId为32bit，13bit为serverid，19bit为自增id。自增存在数据库。
+2. handle为64bit，32bit为固定数组下标，16位自增。可能会重复。
+3. itemId为64bit，32bit时间戳，16bit服务器id，16bit自增
+
+aoyue:
+这个框架数据库操作是阻塞的
+1. pid为52bit,由于是面向东南亚，采用平台号(10bit)+子平台号(12bit)+服务器号(10bit)+自增(20bit)。自增同样放数据库
+2. item直接使用uuid字符串
+3. 公会id、充值、邮件直接使用数据库自增，合服时取最大值即可
+
+uzone:
+1. pid只是32bit数据库自增，由开服时设定表自增，然后用存储过程创建玩家，返回lastId给上层逻辑
+2. item使用类似uuid一样的字符串，但是是自己根据服务器号+时间戳+自增定义的。
+
+0867a44e-b481-4fde-9b3c-1767b60702b6
+
+http://www.iteye.com/topic/1134781 uuid转62进制
