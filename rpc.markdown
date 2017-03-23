@@ -8,7 +8,7 @@
 
 0 == unique_id means this call never return
 
-1. rpc response
+2. rpc response
 
 --------------------------
 | unique_id | errno | ....
