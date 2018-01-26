@@ -15,6 +15,7 @@
 - xxx_heade
 - xxx_cmd
 - proto文件夹里的ss_command和proto文件
+- global目录下的文件
 
 新增的文件如果未包含到，则也需要指定文件路径。一般情况下，热更module_header文件即可
 
