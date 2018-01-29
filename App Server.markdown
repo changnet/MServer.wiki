@@ -1,3 +1,28 @@
+## App Server（应用服务器）
+在设计MDGS的时候，是按分布式设计。每个进程处理一些比较独立的逻辑，称为一个App Server。
+进程之间保持TCP长连接，通过协议(Protobuf、Flatbuffers...)或Rpc进行交互。这样有助于提高
+整个服务器的负载，同时也是游戏中跨服等玩家所必须的。
+## 创建一个App Server
+启动一个进程时，最原始的指令是这样的：
+```shell
+master [name] [index] [srvid]
+```
+master是编译出来的主程序。name即App Server的名字，对应lua_script下的一个目录，index
+是设计服务时给该app分配一个唯一的索引即可。srvid是服务器id，这个通常和游戏运营相关，表示
+开了多少个服务器了。
+```shell
+master gateway 1 1
+master gateway 2 1
+```
+上面表示启动了两个gateway进程(index分别设置为1和2)，服务器id都为1。
+
+name必须对应lua_script下的一个目录，并且这个目录必须有一个main.lua作为入口文件。进程
+启动时，会把对应的参数传到这个main.lua文件。该目录还有一个setting.lua文件作为该进程的
+配置。
+
+具体的例子参考源码中的gateway。
+
+## 逻辑分离
 在MDGS中，每一个进程为一个应用服务器。每个应用服务器负责一个比较独立的逻辑。任意两个服务
 器之间保持一条TCP连接。应用服务器之间的通信通过该连接以flatbuffers或者RPC进行。相比于
 其他分布式系统，如一些Web系统，游戏服务器要求更高的实时性和更复杂的交互性。这使得"比较
@@ -22,7 +47,7 @@
 * 场景加成:scene_factor
 * 世界等级加成:world_factor
 * 经验药丹加成:exp\_item_factor
-* 玩家与怪物等级差比率:abs((player\_lv - monster\_lv)*level_factor)
+* 玩家与怪物等级差比率:abs((player_lv - monster_lv)*level_factor)
 
 这么复杂的计算，需要world和zone两个服务器中不同的数据混合计算，显示不能用add_exp这么
 简单通用的接口(add_exp肯定用于其他经验来源的)，需要在zone中处理怪物死亡时，以base、
