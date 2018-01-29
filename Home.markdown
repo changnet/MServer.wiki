@@ -1,36 +1,42 @@
-Welcome to the MServer wiki!
+## MDGS(小型分布式游戏服务器,Mini Distribute Game Server)
 
-This is my first git wiki.
+MDGS定位于小型分布式游戏服务器，是一个以C++为底层，Lua为上层逻辑脚本的服务器。底层封装
+了游戏开发中性能要求较高，或者Lua不方便完成的组件，比如主循环、DB操作、日志等。所有游戏
+逻辑由Lua脚本完成，以保证较好的开发速度，以及服务器的稳定性。
 
-# MDGS(小型分布式游戏服务器,Mini Distribute Game Server)
+## 功能
+ * 执更新
+ * 多线程日志
+ * RPC(基于bson)
+ * 网络(Tcp、Http、websocket),均支持SSL
+ * Lua 面向对象设计
+ * 协议自动解析(支持Protobuf、FlatBuffers)
+ * 异步数据库操作(支持MySQL、MongoDB)
+ * 关键字过滤(AC算法)
+ * 加密相关(md5、base64、sha1、uuid ...)
+ * JSON、XML解析
 
-ref调用
-```c
-    lua_pushcfunction( L,traceback );
-    lua_getglobal( L,"call_back" );
-    LUA_OK != lua_pcall(L,0,0,-2)
-```
-global调用
-```c
-    lua_pushcfunction( L,traceback );
-    lua_rawgeti(L, LUA_REGISTRYINDEX, ref);
-    LUA_OK != lua_pcall(L,0,0,-2)
-```
-效率对比
-```shell
-simple benchmark test 10000000 times ref call elapsed time: 2.60 second;global call elapsed time: 2.01 second
-simple benchmark test 10000000 times ref call elapsed time: 1.74 second;global call elapsed time: 1.82 second
-simple benchmark test 10000000 times ref call elapsed time: 3.28 second;global call elapsed time: 2.74 second
-simple benchmark test 10000000 times ref call elapsed time: 1.72 second;global call elapsed time: 1.83 second
-simple benchmark test 10000000 times ref call elapsed time: 1.71 second;global call elapsed time: 1.82 second
-simple benchmark test 10000000 times ref call elapsed time: 1.71 second;global call elapsed time: 1.83 second
-simple benchmark test 10000000 times ref call elapsed time: 1.75 second;global call elapsed time: 1.85 second
-simple benchmark test 10000000 times ref call elapsed time: 1.73 second;global call elapsed time: 1.86 second
-simple benchmark test 10000000 times ref call elapsed time: 1.74 second;global call elapsed time: 1.87 second
-simple benchmark test 10000000 times ref call elapsed time: 1.78 second;global call elapsed time: 1.85 second
-simple benchmark test 10000000 times ref call elapsed time: 1.71 second;global call elapsed time: 1.84 second
-simple benchmark test 10000000 times ref call elapsed time: 1.71 second;global call elapsed time: 1.85 second
-simple benchmark test 10000000 times ref call elapsed time: 1.75 second;global call elapsed time: 1.87 second
-simple benchmark test 10000000 times ref call elapsed time: 1.78 second;global call elapsed time: 1.88 second
-simple benchmark test 10000000 times ref call elapsed time: 1.73 second;global call elapsed time: 1.86 second
+ ## 服务器构成
+ ```txt
++--------------------------------------------------+
+|                                                  |
+|              Lua Game Application                |
+|                                                  |
++--------------------------------------------------+
+|                                                  |
+|              Lua C++ Driver                      |
+|                                                  |
++--------------------------------------------------+
+| +-------+ +--------------------+ +----------+    |  thread   +---------+      +---------+
+| |  SSL  | | Tcp/Http/Websocket | | Protobuf |    <----------->   Log   +------>  Files  |
+| +-------+ +--------------------+ +----------+    |           +---------+      +---------+
+|                                                  |
+| +--------+ +----------+ +-------+                |  thread   +---------+      +---------+
+| | Crypto | | JSON/XML | |  RPC  |                <-----------> MySQL   +------>MySQL DB |
+| +--------+ +----------+ +-------+                |           +---------+      +---------+
+|                                                  |
+| +------------+ +-------------+                   |  thread   +---------+      +---------+
+| | WordFilter | | FlatBuffers |                   <----------->MongoDB  +------>   DB    |
+| +------------+ +-------------+                   |           +---------+      +---------+
++--------------------------------------------------+
 ```
