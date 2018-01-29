@@ -1,1 +1,1 @@
-[Home](Home.markdown)
+[Home](https://github.com/changnet/MServer/wiki)
