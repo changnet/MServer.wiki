@@ -2,4 +2,5 @@
 [Getting Started](https://github.com/changnet/MServer/wiki/Getting-Started)  
 [App Server](https://github.com/changnet/MServer/wiki/App-Server)  
 [Framework](https://github.com/changnet/MServer/wiki/Framework)  
+[Hot Fix](https://github.com/changnet/MServer/wiki/Hotfix)  
 [Other](https://github.com/changnet/MServer/wiki/Other)  
