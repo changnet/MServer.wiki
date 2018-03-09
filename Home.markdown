@@ -11,7 +11,7 @@ MDGS定位于小型分布式游戏服务器，是一个以C++为底层，Lua为�
  * 网络(Tcp、Http、websocket),均支持SSL
  * Lua 面向对象设计
  * 协议自动解析(支持Protobuf、FlatBuffers)
- * 异步数据库操作(支持MySQL、MongoDB)
+ * 异步、coroutine同步数据库操作(支持MySQL、MongoDB)
  * 关键字过滤(AC算法)
  * 加密相关(md5、base64、sha1、uuid ...)
  * JSON、XML解析
