@@ -10,4 +10,5 @@
 [Rpc](https://github.com/changnet/MServer/wiki/Rpc)  
 [Event](https://github.com/changnet/MServer/wiki/Event)  
 [Log](https://github.com/changnet/MServer/wiki/Log)  
+[Config](https://github.com/changnet/MServer/wiki/Config)  
 [Other](https://github.com/changnet/MServer/wiki/Other)  
