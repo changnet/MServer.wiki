@@ -1,3 +1,117 @@
+代码风格
+========
+
+## 文件编码
+UTF8 no bom
+
+## 文件名
+小写加划线
+
+如果文件定义的是类或者模块，则文件名必须和类名(或模块名一致)
+
+```shell
+code_style.cpp
+code_style.lua
+```
+则对应的类为
+
+```cpp
+class CodeStyle
+{
+}
+```
+```lua
+local CodeStyle = oo.class(...)
+```
+
+## 缩进
+4个空格
+
+## 类名
+大驼峰
+```cpp
+class CodeStyle
+{
+}
+```
+```lua
+local CodeStyle = oo.class(...)
+```
+
+## 函数名
+小写加下划线
+
+仅部分特殊的函数允许不一样，例如：
+```cpp
+class CodeStyle
+{
+public:
+    // 构造函数和析构函数
+    CodeStyle();
+    ~CodeStyle();
+
+    // 普通函数以小写加下划线命名
+    void set_mask(int mask);
+};
+```
+```lua
+local CodeStyle = oo.class(...)
+
+-- lua中的构造函数
+function CodeStyle:__init()
+end
+```
+
+## 变量名
+成员变量，以下划线开始，小写加下划线
+
+非成员变量，小写加下划线
+```cpp
+class CodeStyle
+{
+public:
+    // 局部变量及函数参数都是小写加划线
+    void set_mask(int mask)
+    {
+        int old_mask = _style_mask;
+        _style_mask = mask;
+    }
+    int _style_mask; // 成员变量，下划线开头
+};
+```
+
+## 常量、宏定义
+全大写加下划线
+```cpp
+#define NDBG_MEM
+#define MAX_CONNECTION 1024;
+const static BUFFER_SIZE = 1024;
+```
+```lua
+local BAG_SIZE = 1024
+```
+
+## 枚举
+
+```cpp
+// 名字为大驼峰
+enum CodeStyleType
+{
+    // 大写名字首字母加下划线开始，后续以全大写加下划线定义每个枚举值
+    CST_NONE      = 0,
+    CST_PRETTY    = 1,
+    CST_NO_INDENT = 2,
+
+    CST_MAX
+}
+```
+
+## typedef
+与类名一致，大驼峰
+```cpp
+typedef int CodeStyleMask;
+```
+
 ## 一些不合理的代码风格
 1. 命名、大小写与框架不一致
 2. 混用tab、space缩进，缩进格子不统一
