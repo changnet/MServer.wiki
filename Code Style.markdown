@@ -28,11 +28,14 @@ local CodeStyle = oo.class(...)
 4个空格
 
 ## 类名
-大驼峰
+大驼峰，这样更容易和普通变量、函数区分开来
 ```cpp
 class CodeStyle
 {
-}
+};
+
+// 小写的是变量，与数据类型区分
+CodeStyle code_style;
 ```
 ```lua
 local CodeStyle = oo.class(...)
@@ -46,7 +49,7 @@ local CodeStyle = oo.class(...)
 class CodeStyle
 {
 public:
-    // 构造函数和析构函数
+    // 构造函数和析构函数特殊处理
     CodeStyle();
     ~CodeStyle();
 
@@ -57,7 +60,7 @@ public:
 ```lua
 local CodeStyle = oo.class(...)
 
--- lua中的构造函数
+-- lua中的构造函数，名字特殊处理，来自lua初始的模块特殊文件__init.lua
 function CodeStyle:__init()
 end
 ```
@@ -92,7 +95,8 @@ local BAG_SIZE = 1024
 ```
 
 ## 枚举
-
+名字为大驼峰
+枚举变量则为大写名字首字母加下划线开始，后续以全大写加下划线定义每个枚举值
 ```cpp
 // 名字为大驼峰
 enum CodeStyleType
@@ -118,6 +122,26 @@ typedef int CodeStyleMask;
 typedef std::string string;
 ```
 
+## 大括号及换行处理
+大括号需要别起一行
+
+if语句如果超过单行字符数限制，或者有else，则if语句必须换行。一旦换行，必须使用大括号
+```cpp
+// 简单的语句，可以放一行
+if (count > max) count = max;
+
+// 放在一行太长了，则必须另起一行
+// 大括号
+if (count > max && -1 == option::AUTO_UPDATE_MAX)
+{
+    option::instance()->set_max(count);
+}
+else
+{
+    count = max;
+}
+```
+
 ## 缩写
 缩写一般是命名太长了，取各个单词首字母，因此类使用全大写，变量名使用全小写
 ```cpp
@@ -127,6 +151,11 @@ class IO
 };
 
 class *io = new IO(); // 变量名使用全小写，但无需用下划线
+```
+如果是一个单词缩写，仍然使用首字母大写
+```cpp
+// Ctx是context的缩写，是一个单词
+struct Ctx *ctx = NULL;
 ```
 
 ## 使用框架定义好的数据类型
@@ -138,7 +167,7 @@ typedef int32_t Pid;
 // 框架定义了基础数据类型 int32_t等，不要再使用int类型
 int count = 0;
 
-// 32bit和64bit不一致，可能导致在不同平台出现问题
+// long 32bit和64bit平台不一致，可能导致在不同平台出现问题
 long max = 0;
 ```
 
