@@ -225,3 +225,16 @@ int32_t y = a * b;
 1. Lua模块是否暴露到全局
 2. 事件函数用onXXX命名，协议处理函数用handleXXX命名
 3. 函数名、变量名的大小写
+
+## TODO
+看下下面的哪个工具能用：
+
+* Clang-format：
+http://clang.llvm.org/docs/ClangFormat.html
+https://www.cnblogs.com/larryzeal/p/5617196.html
+* Astyle (Artistic Style)
+* Uncrustify
+* Google C++ Style Guide
+
+http://www.suodenjoki.dk/us/archive/2010/cpp-checkstyle.htm
+
