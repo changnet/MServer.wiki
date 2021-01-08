@@ -1,7 +1,10 @@
 ## 环境
 * Linux
-* GCC ([>= C++11](https://gcc.gnu.org/projects/cxx-status.html))
+* GCC ([>= C++17](https://gcc.gnu.org/projects/cxx-status.html))
 
+注意
+* 如果需要支持C++11，需要修改几处使用`std::filesystem`的地方
+* shell目录中的脚本仅在Debian下测试，不同版本的Debian及其他发行版的Linux可能无法适用，需要根据实际情况手动调整
 
 ## 下载
 ```shell
@@ -10,27 +13,55 @@ cd MServer
 git submodule update --init --recursive
 ```
 
-注：这个工程包含特定版本的第三方库，位于package目录下，如果你已安装其他版本，不一定兼容
-
-## 编译系统依赖
-系统依赖分为两部分，一部分是基础编译工具，如GCC、cmake等工具。另一部分是系统共用的库，如MySQL等。
-
-以Debian为例，执行脚本`shell/build_env.sh`即可完成这些安装，其他发行版本请参照这个脚本。
-
-另外，由于各个发行版环境不一样，可能会产生一些意外。比如MongoDB C driver与debian 7.9的automake版本不兼容，需要手动修改编译文件。在win挂载到linux的目录中，无法解压Linux下的link文件，都会导致自动化脚本无法运行，需要手动解决。
-
-## 编译子模块依赖
-这个服务器依赖不少开源的第三方库，统一以git submodule方式放在master/deps目录下，比如pbc等。以下命令可直接编译所有子模块。
+## 更新submodule
 ```shell
-cd shell
-./make.sh submodule
+git submodule foreach git pull origin master
+```
+
+## 安装编译环境及系统依赖
+* 编译环境 指基础编译工具，如GCC、cmake等工具
+* 系统依赖 指一些基础的系统库依赖，如SSL、MySQL等
+
+执行以下脚本可全部安装相关的工具
+```shell
+cd MServer/shell
+./build_env.sh
+```
+
+注意：这个工程包含特定版本的第三方库，位于package目录下。执行此脚本可能会覆盖已有版本。如果安装其他版本，不一定兼容
+
+## 设置运行环境
+执行以下脚本设置程序的运行环境，比如core文件大小、最大文件句柄数量、core文件格式等待，这个设置不是必须的
+```shell
+cd MServer/shell
+./build_env.sh set_sys_env
 ```
 
 ## 编译主程序
 如果上面的依赖均已正确编译，则下面的指令应该会在master/bin目录编译出来一个master二进制文件
 ```shell
-cd shell
+cd MServer/shell
 ./make.sh
+```
+
+## 安装MariaDB
+程序运行需要依赖MariaDB，执行以下脚本会安装MariaDB，并且创建一个用于测试的数据库帐号及数据库
+```shell
+cd MServer/shell
+./mariadb.sh install
+```
+
+## 安装MongoDB
+程序运行需要依赖MongoDB，执行以下脚本会安装MongoDB，并且创建一个用于测试的数据库帐号及数据库
+```shell
+cd MServer/shell
+./mongodb.sh install
+```
+
+## 单元测试
+```
+cd MServer/shell
+./start.sh test 1 1
 ```
 
 ## 运行
