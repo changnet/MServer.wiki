@@ -61,18 +61,20 @@ cd MServer/shell
 ## 单元测试
 ```
 cd MServer/shell
-./start.sh test 1 1
+./start.sh test --filter=string
+
+# --filter参数是可选
 ```
 
 ## 运行
 服务器本身并不是一个纯粹的引擎，它本身带了一个例子的（如果你是开启一个新项目，则需要删一些无用的文件）。可以用以下命令来开启测试：
 ```shell
-cd shell
-./start.sh all 1 1
+cd MServer/shell
+./start.sh
 ```
 
 同时还有一个机器人进程用于测试
 ```shell
-cd shell
-./start.sh android 1 1
+cd MServer/shell
+./start.sh android
 ```
