@@ -1,10 +1,15 @@
+# 编译
 ## 环境
-* Linux
-* GCC ([>= C++17](https://gcc.gnu.org/projects/cxx-status.html))
+* Linux 或者 windows
+* GCC ([>= C++17](https://gcc.gnu.org/projects/cxx-status.html)) 或者 Visual Studio 2019
+* Lua (>= 5.3)
+* Mariadb(MySQL)
+* MongoDB
 
 注意
-* 如果需要支持C++11，需要修改几处使用`std::filesystem`的地方
+* 如果需要向下支持C++11，需要修改几处使用`std::filesystem`的地方
 * shell目录中的脚本仅在Debian下测试，不同版本的Debian及其他发行版的Linux可能无法适用，需要根据实际情况手动调整
+* Windows版本只用于测试，依赖库的选择不是很严谨
 
 ## 下载
 ```shell
@@ -18,9 +23,9 @@ git submodule update --init --recursive
 git submodule foreach git pull origin master
 ```
 
-## 安装编译环境及系统依赖
+## 安装编译环境及系统依赖(Linux)
 * 编译环境 指基础编译工具，如GCC、cmake等工具
-* 系统依赖 指一些基础的系统库依赖，如SSL、MySQL等
+* 系统依赖 指一些基础的系统库依赖，如OpenSSL、MySQL等
 
 执行以下脚本可全部安装相关的工具
 ```shell
@@ -30,38 +35,52 @@ cd MServer/shell
 
 注意：这个工程包含特定版本的第三方库，位于package目录下。执行此脚本可能会覆盖已有版本。如果安装其他版本，不一定兼容
 
-## 设置运行环境
+## 设置运行环境(Linux)
 执行以下脚本设置程序的运行环境，比如core文件大小、最大文件句柄数量、core文件格式等待，这个设置不是必须的
 ```shell
 cd MServer/shell
 ./build_env.sh set_sys_env
 ```
 
-## 编译主程序
+## 编译主程序(Linux)
 如果上面的依赖均已正确编译，则下面的指令应该会在master/bin目录编译出来一个master二进制文件
 ```shell
 cd MServer/shell
 ./make.sh
 ```
 
-## 安装MariaDB
+## 安装MariaDB(Linux)
 程序运行需要依赖MariaDB，执行以下脚本会安装MariaDB，并且创建一个用于测试的数据库帐号及数据库
 ```shell
 cd MServer/shell
 ./mariadb.sh install
 ```
 
-## 安装MongoDB
+## 安装MongoDB(Linux)
 程序运行需要依赖MongoDB，执行以下脚本会安装MongoDB，并且创建一个用于测试的数据库帐号及数据库
 ```shell
 cd MServer/shell
 ./mongodb.sh install
 ```
 
-## 单元测试
+## 安装编译环境及系统依赖(Windows)
+1. 安装Visual Studio 2019
+2. 安装vcpkg，然后用vcpkg安装依赖
+```bash
+git clone https://github.com/microsoft/vcpkg
+cd vcpkg
+./vcpkg/bootstrap-vcpkg.bat
+# 安装依赖包
+./vcpkg.exe install lua:x64-windows mongo-c-driver:x64-windows openssl:x64-windows libmariadb:x64-windows flatbuffers:x64-windows
+# 导出依赖包到engine下的vcpkg_win_x64目录
+./vcpkg.exe export --raw --output-dir=../MServer/engine/ --output=vcpkg_win_x64 lua:x64-windows mongo-c-driver:x64-windows openssl:x64-windows libmariadb:x64-windows flatbuffers:x64-windows
 ```
+3. 用Visual Studio 2019打开engine目录下的CMakeList.text即可编译
+
+## 单元测试
+```bash
 cd MServer/shell
-./start.sh test --filter=string
+./start.sh test --filter=string --skip=perf
 
 # --filter参数是可选
 ```
@@ -78,3 +97,8 @@ cd MServer/shell
 cd MServer/shell
 ./start.sh android
 ```
+
+## 已知问题
+* 在windows下用mintty(MYSY2、Git Bash、CygWin)运行程序会导致程序[收不到ctrl + c信号](https://github.com/mintty/mintty/wiki/Tips#signal-processing-with-alien-programs)
+* mintty默认会缓存`stdout`的输出，会导致程序无输出，需要在程序里手动调用`fflush(stdout)`
+* 执行单元测试时，程序日志会带ANSI color，[win10需要手动开启该颜色支持](https://docs.microsoft.com/en-us/windows/console/console-virtual-terminal-sequences?redirectedfrom=MSDN)
