@@ -16,20 +16,23 @@ code_style.lua
 则对应的类为
 
 ```cpp
+// C++ class
 class CodeStyle
 {
 }
 ```
 ```lua
+-- lua class
 local CodeStyle = oo.class(...)
 ```
 
 ## 缩进
 4个空格
 
-## 类名
+## 类名、模块名
 大驼峰，这样更容易和普通变量、函数区分开来
 ```cpp
+// cpp class
 class CodeStyle
 {
 };
@@ -38,7 +41,13 @@ class CodeStyle
 CodeStyle code_style;
 ```
 ```lua
+-- lua class
 local CodeStyle = oo.class(...)
+
+-- lua模块名也使用大驼峰
+Json = {}
+
+-- lua原生的模块（如string、table）则为小写，不需要理会
 ```
 
 ## 函数名
@@ -46,6 +55,7 @@ local CodeStyle = oo.class(...)
 
 仅部分特殊的函数允许不一样，例如：
 ```cpp
+// C++ class
 class CodeStyle
 {
 public:
@@ -58,6 +68,7 @@ public:
 };
 ```
 ```lua
+-- lua class
 local CodeStyle = oo.class(...)
 
 -- lua中的构造函数，名字特殊处理，来自lua初始的模块特殊文件__init.lua
