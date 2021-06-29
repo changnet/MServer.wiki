@@ -102,3 +102,11 @@ cd MServer/shell
 * 在windows下用mintty(MYSY2、Git Bash、CygWin)运行程序会导致程序[收不到ctrl + c信号](https://github.com/mintty/mintty/wiki/Tips#signal-processing-with-alien-programs)，需要[使用winpty解决](https://github.com/mintty/mintty/issues/684)
 * mintty默认会缓存`stdout`的输出，会导致程序无输出，需要在程序里手动调用`fflush(stdout)`
 * 执行单元测试时，程序日志会带ANSI color，[win10需要手动开启该颜色支持](https://docs.microsoft.com/en-us/windows/console/console-virtual-terminal-sequences?redirectedfrom=MSDN)
+```bat
+:: win10
+:: win + r 打开cmd，执行以下指令
+reg add HKCU\Console /v VirtualTerminalLevel /t REG_DWORD /d 1
+
+:: 删除
+:: reg delete HKCU\Console /v VirtualTerminalLevel
+```
