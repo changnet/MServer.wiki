@@ -23,6 +23,16 @@ git submodule update --init --recursive
 git submodule foreach git pull origin master
 ```
 
+## 删除submodule
+```shell
+# 要删除的路径为 engine/http-parser
+git submodule deinit -f -- engine/deps/http-parser
+rm -rf .git/modules/engine/http-parser
+# 这个section并不是路径名，具体可以看.gitmodules里的名字
+git config -f .git/config --remove-section submodule.master/deps/http-parser
+git config -f .gitmodules --remove-section submodule.master/deps/http-parser
+```
+
 ## 安装编译环境及系统依赖(Linux)
 * 编译环境 指基础编译工具，如GCC、cmake等工具
 * 系统依赖 指一些基础的系统库依赖，如OpenSSL、MySQL等
