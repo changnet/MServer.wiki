@@ -74,18 +74,39 @@ cd MServer/shell
 ```
 
 ## 安装编译环境及系统依赖(Windows)
-1. 安装Visual Studio 2019
+1. 安装Visual Studio 2019（及以上版本）  
+    请注意一定要安装英文语言包，下面的vcpkg需要用到。如果已经安装Visual Studio但没安装对应的语言包，重新执行`Visual Studio installer`，选择修改，勾上英文语言包即可。
 2. 安装vcpkg，然后用vcpkg安装依赖
-```bash
+这里以使用win下的cmd为例子，如果使用git bash，则命令可能会有些差异，尤其是在代理设置方面。
+```cmd
 git clone https://github.com/microsoft/vcpkg
 cd vcpkg
-./vcpkg/bootstrap-vcpkg.bat
-# 安装依赖包
-./vcpkg.exe install lua:x64-windows mongo-c-driver:x64-windows openssl:x64-windows libmariadb:x64-windows flatbuffers:x64-windows
-# 导出依赖包到engine下的vcpkg_win_x64目录
-./vcpkg.exe export --raw --output-dir=../MServer/engine/ --output=vcpkg_win_x64 lua:x64-windows mongo-c-driver:x64-windows openssl:x64-windows libmariadb:x64-windows flatbuffers:x64-windows
+.\bootstrap-vcpkg.bat
+:: 安装依赖包
+.\vcpkg.exe install lua:x64-windows mongo-c-driver:x64-windows openssl:x64-windows libmariadb:x64-windows flatbuffers:x64-windows
+:: 导出依赖包到engine下的vcpkg_win_x64目录
+.\vcpkg.exe export --raw --output-dir=../MServer/engine/ --output=vcpkg_win_x64 lua:x64-windows mongo-c-driver:x64-windows openssl:x64-windows libmariadb:x64-windows flatbuffers:x64-windows
 ```
-3. 用Visual Studio 2019打开engine目录下的CMakeList.text即可编译
+3. 用Visual Studio打开engine目录下的CMakeList.txt即可编译
+
+
+当网络不好时，考虑使用代理，这里以sock5代理为例：
+```cmd
+set http_proxy=socks5://127.0.0.1:10808
+set https_proxy=socks5://127.0.0.1:10808
+```
+vcpkg使用的下载方式非常复杂（有时候使用powershell，有时候使用vcpkg.exe，有时候使用cmake来下载），上面设置的代理不一定会生效，这时候建议手动下载。如
+```text
+https://github.com/mariadb-corporation/mariadb-connector-c/archive/7d304d26c787a3f0430624db977b615aba56e4bb.tar.gz: WinHttpSendRequest() failed: 12002
+
+[DEBUG] Exiting after %s (%d us)
+
+
+CMake Error at scripts/cmake/vcpkg_download_distfile.cmake:84 (message):
+
+      Failed to download file with error: 1
+```
+这时候在浏览器打开上面的链接`https://github.com/mariadb-corporation/mariadb-connector-c/archive/7d304d26c787a3f0430624db977b615aba56e4bb.tar.gz`下载文件到`vcpkg/downloads`这个目录，然后重新执行上面的vcpkg install安装命令即可。
 
 ## 单元测试
 ```bash
