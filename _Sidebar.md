@@ -1,4 +1,5 @@
 [主页](https://github.com/changnet/MServer/wiki)  
+[为什么](https://github.com/changnet/MServer/wiki/Why)  
 [编译](https://github.com/changnet/MServer/wiki/Build)  
 [入门](https://github.com/changnet/MServer/wiki/Getting-Started)  
 [热更新](https://github.com/changnet/MServer/wiki/Hotfix)  

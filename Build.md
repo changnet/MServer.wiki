@@ -56,7 +56,7 @@ cd MServer/shell
 如果上面的依赖均已正确编译，则下面的指令应该会在master/bin目录编译出来一个master二进制文件
 ```shell
 cd MServer/shell
-./make.sh
+./build.sh
 ```
 
 ## 安装MariaDB(Linux)
