@@ -76,8 +76,16 @@ function CodeStyle:__init()
 end
 ```
 
+## 下划线开头的变量表示预留或者特别需要注意的变量
+```
+#ifdef _MSC_VER // 编译器预留的变量
+
+__libc_malloc(); // glibc内置函数，使用时需要特别注意
+```
+这类以"_"或者"__"开头的函数，一般不在业务逻辑中调用，仅在底层中使用，以表示这些变量、函数非常特殊，使用时需要注意。
+
 ## 变量名
-成员变量，以下划线开始，小写加下划线
+成员变量，小写加下划线，以下划线结尾。
 
 非成员变量，小写加下划线
 ```cpp
@@ -87,10 +95,10 @@ public:
     // 局部变量及函数参数都是小写加划线
     void set_mask(int mask)
     {
-        int old_mask = _style_mask;
-        _style_mask = mask;
+        int old_mask = style_mask_;
+        style_mask_ = mask;
     }
-    int _style_mask; // 成员变量，下划线开头
+    int style_mask_; // 成员变量，下划线开头
 };
 ```
 
