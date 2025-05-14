@@ -94,7 +94,10 @@ vcpkg install --x-manifest-root=.\project --x-install-root=.\engine\vcpkg_win
 
 :: 每次导出，vcpkg生成的目录是带时间的（vcpkg-export-20250514-100442），所以每次都不一样。更新vcpkg的包时，需要修改CMakeList.txt中的路径
 ```
-3. 用Visual Studio打开engine目录下的CMakeList.txt即可编译
+
+3. linux下libmariadb的头文件在mariadb目录下，但通过vcpkg安装的却是在mysql上当下，因此需要进入刚导出的vcpkg目录，把`installed\x64-windows\include\mysql`拷贝为`mariadb`
+
+4. 用Visual Studio打开engine目录下的CMakeList.txt即可编译
 
 
 当网络不好时，考虑使用代理。一般情况下，在设置系统http代理后，在power shell中运行的命令都会自动使用代理。如果使用Clash Verge等工具，在设置里开启系统代理即可。
