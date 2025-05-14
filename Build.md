@@ -82,15 +82,24 @@ cd MServer/shell
 git clone https://github.com/microsoft/vcpkg
 cd vcpkg
 .\bootstrap-vcpkg.bat
+
+:: 安装完后，需要把vcpkg路径添加到系统Path，或者下面的指令直接指定vcpkg.exe路程
+
 :: 安装依赖包
-.\vcpkg.exe install lua:x64-windows mongo-c-driver:x64-windows openssl:x64-windows libmariadb:x64-windows flatbuffers:x64-windows
-:: 导出依赖包到engine下的vcpkg_win_x64目录
-.\vcpkg.exe export --raw --output-dir=../MServer/engine/ --output=vcpkg_win_x64 lua:x64-windows mongo-c-driver:x64-windows openssl:x64-windows libmariadb:x64-windows flatbuffers:x64-windows
+cd MServer
+:: 本项目使用manifest模式，可以不指定安装目录，但默认是安装到vcpkg.json所在目录。项目只是临时使用安装目录，所以指定到其他目录
+vcpkg install --x-manifest-root=.\project --x-install-root=.\engine\vcpkg_win
+:: 安装完成后，不使用安装目录，而是使用导出的目录，方便迁移到未安装vcpkg的环境。导出依赖包到engine下的vcpkg_win_x64目录
+ vcpkg export --raw --x-manifest-root=.\project --x-install-root=.\engine\vcpkg_win --output-dir=.\engine\vcpkg_win_x64
+
+:: 每次导出，vcpkg生成的目录是带时间的（vcpkg-export-20250514-100442），所以每次都不一样。更新vcpkg的包时，需要修改CMakeList.txt中的路径
 ```
 3. 用Visual Studio打开engine目录下的CMakeList.txt即可编译
 
 
-当网络不好时，考虑使用代理，这里以sock5代理为例：
+当网络不好时，考虑使用代理。一般情况下，在设置系统http代理后，在power shell中运行的命令都会自动使用代理。如果使用Clash Verge等工具，在设置里开启系统代理即可。
+
+如果还是不行。尝试需要手动设置，这里以sock5代理为例：
 ```cmd
 set http_proxy=socks5://127.0.0.1:10808
 set https_proxy=socks5://127.0.0.1:10808
