@@ -74,7 +74,7 @@ cd MServer/shell
 ```
 
 ## 安装编译环境及系统依赖(Windows)
-1. 安装Visual Studio 2019（及以上版本）  
+1. 安装Visual Studio 2019（及以上版本）
     请注意一定要安装英文语言包，下面的vcpkg需要用到。如果已经安装Visual Studio但没安装对应的语言包，重新执行`Visual Studio installer`，选择修改，勾上英文语言包即可。
 2. 安装vcpkg，然后用vcpkg安装依赖
 这里以使用win下的cmd为例子，如果使用git bash，则命令可能会有些差异，尤其是在代理设置方面。
@@ -139,6 +139,68 @@ cd MServer/shell
 ```shell
 cd MServer/shell
 ./start.sh android
+```
+
+## Visual Studio调试
+对于CMake工程，VS通常是能识别里面的工程，提供默认的选项的。在上面的菜单栏中，“选择启动项”里应该会有一个"master.exe"选项。
+
+如果没有，则在VS的文件列表中，右键点击CMakeList.txt，选中“添加调试配置”可以初始化。
+
+1. 设置启动路径
+默认情况下，启动配置的"type"是"default"类型，这个只能启动编译出来的exe。要想启动指定路径的，必须使用"launch"类型。
+2. 参数带空格
+如果参数中带空格，必须用`""`括起来，但`""`本身是json的标识，所以需要用双引号。
+3. 添加后，在“选择启动项”应该就可以看到新的启动项了。但VS的显示比较奇怪，启动过的放上面一段菜单，没启动的放下面一段菜单。
+4. 如果CMakeList.txt中配置了安装，则启动项默认也会添加一个安装项`master.exe (\u5B89\u88C5)`，这个会先执行编译，再执行安装，最后启动调试。
+
+下面是一个常用的配置示例
+```json
+{
+  "version": "0.2.1",
+  "defaults": {},
+  "configurations": [
+    {
+      "type": "default",
+      "project": "CMakeLists.txt",
+      "projectTarget": "master.exe (D:\\dev\\MServer\\server\\var\\master.exe)",
+      "name": "master.exe (D:\\dev\\MServer\\server\\var\\master.exe)",
+      "args": [
+        "--node",
+        "test"
+      ]
+    },
+    {
+      "type": "launch",
+      "name": "master test",
+      "project": "CMakeLists.txt",
+      "executable": "D:\\dev\\MServer\\server\\bin\\master.exe",
+      "args": [
+        "--node",
+        "test",
+        "--filter",
+        "\"http local server test\""
+      ],
+      "workingDirectory": "D:\\dev\\MServer\\server\\var"
+    },
+    {
+      "type": "launch",
+      "name": "master game",
+      "project": "CMakeLists.txt",
+      "executable": "D:\\dev\\MServer\\server\\bin\\master.exe",
+      "args": [
+        "--node",
+        "game"
+      ],
+      "workingDirectory": "D:\\dev\\MServer\\server\\var"
+    },
+    {
+      "type": "default",
+      "project": "CMakeLists.txt",
+      "projectTarget": "master.exe (\u5B89\u88C5)",
+      "name": "master.exe (\u5B89\u88C5)"
+    }
+  ]
+}
 ```
 
 ## 已知问题
