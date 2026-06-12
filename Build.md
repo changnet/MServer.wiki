@@ -7,7 +7,6 @@
 * MongoDB
 
 注意
-* 如果需要向下支持C++11，需要修改几处使用`std::filesystem`的地方
 * shell目录中的脚本仅在Debian下测试，不同版本的Debian及其他发行版的Linux可能无法适用，需要根据实际情况手动调整
 * Windows版本只用于测试，依赖库的选择不是很严谨
 
@@ -16,21 +15,6 @@
 git clone https://github.com/changnet/MServer.git
 cd MServer
 git submodule update --init --recursive
-```
-
-## 更新submodule
-```shell
-git submodule foreach git pull origin master
-```
-
-## 删除submodule
-```shell
-# 要删除的路径为 engine/http-parser
-git submodule deinit -f -- engine/deps/http-parser
-rm -rf .git/modules/engine/http-parser
-# 这个section并不是路径名，具体可以看.gitmodules里的名字
-git config -f .git/config --remove-section submodule.master/deps/http-parser
-git config -f .gitmodules --remove-section submodule.master/deps/http-parser
 ```
 
 ## 安装编译环境及系统依赖(Linux)
@@ -214,4 +198,19 @@ reg add HKCU\Console /v VirtualTerminalLevel /t REG_DWORD /d 1
 
 :: 删除
 :: reg delete HKCU\Console /v VirtualTerminalLevel
+```
+
+## 更新submodule
+```shell
+git submodule foreach git pull origin master
+```
+
+## 删除submodule
+```shell
+# 要删除的路径为 engine/http-parser
+git submodule deinit -f -- engine/deps/http-parser
+rm -rf .git/modules/engine/http-parser
+# 这个section并不是路径名，具体可以看.gitmodules里的名字
+git config -f .git/config --remove-section submodule.master/deps/http-parser
+git config -f .gitmodules --remove-section submodule.master/deps/http-parser
 ```

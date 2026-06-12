@@ -1,6 +1,5 @@
 # MServer (Mini Distributed Game Server)
 
-## 简介
 **MServer** 是一个轻量级、灵活可扩展、高效且易用的游戏服务器引擎。
 
 - **高性能**：底层基于 C++ 实现，保证运行性能。提供完善的构建系统和`Lua Binding`，方便开发有性能要求的组件。
