@@ -129,16 +129,16 @@ cd MServer/shell
 ```
 
 ## 运行
-服务器本身并不是一个纯粹的引擎，它本身带了一个例子的（如果你是开启一个新项目，则需要删一些无用的文件）。可以用以下命令来开启测试：
+服务器本身并不是一个纯粹的引擎，它本身带了一个例子的。可以用以下命令来开启测试：
 ```shell
 cd MServer/shell
-./start.sh
+./start.sh game1
 ```
 
 同时还有一个机器人进程用于测试
 ```shell
 cd MServer/shell
-./start.sh android
+./start.sh bot1 --run test
 ```
 
 ## Visual Studio调试

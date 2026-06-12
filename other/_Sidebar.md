@@ -1,5 +1,2 @@
-[主页](https://github.com/changnet/MServer/wiki)  
-[唯一ID](https://github.com/changnet/MServer/wiki/Unique-Id)  
-[版本管理](https://github.com/changnet/MServer/wiki/Version-Control)  
-[Global VS Ref Call](https://github.com/changnet/MServer/wiki/Global-VS-Ref-Call)  
-[AI](https://github.com/changnet/MServer/wiki/AI)  
+[主页](https://github.com/changnet/MServer/wiki)
+[Global VS Ref Call](https://github.com/changnet/MServer/wiki/Global-VS-Ref-Call)
