@@ -65,12 +65,15 @@ skynet框架我也用了一段时间，但`skynet.call`这种直接传字符串�
 Call[addr].A.foo(1, 2, 3) -- 有返回
 Send[addr].A.foo(1, 2, 3) -- 无返回
 
--- Callback[addr].A.foo(1, 2, 3) -- 未想好
+Callback[addr].A.foo(1, 2, 3).Done(cb) -- 异步回调方式
 
 -- 在非模块A所在线程创建A的send代理，然后所有模块都可以直接调用
 -- 但它并不能识别call还是send，所以默认只能是send
 Rpc.proxy("A", addr)
 A.foo(1, 2, 3)
+
+-- 想弄typescript的await方式，但Lua的语法模拟不出来 await A.foo()这样的写法
+await.A.foo(1, 2, 3) -- 这样是可以，但这样和Call、Send没啥区别了
 ```
 
 上面的设计还是不能满足我所有的要求，但目前只能做到这样
