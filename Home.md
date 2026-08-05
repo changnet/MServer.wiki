@@ -29,7 +29,6 @@ graph LR
         direction TB
         Net["🌐 Net 网络线程"]
         Log["📝 Log 日志线程"]
-
         Main["👑 Main 线程 (管理/调度)"]
 
         subgraph WorkerPool ["⚙️ Worker 工作线程 (并行处理节点)"]
@@ -40,6 +39,7 @@ graph LR
             Player2["Player 2 (玩家业务2)"]
             OtherWorkers["...(其他业务线程)"]
         end
+        Net ~~~ Log ~~~ Main ~~~ WorkerPool
     end
 
     subgraph ThreadArch ["单个线程独立内部架构 (一个线程一个Lua VM)"]
