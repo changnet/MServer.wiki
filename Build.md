@@ -79,7 +79,7 @@ vcpkg install --x-manifest-root=.\project --x-install-root=.\engine\vcpkg_win
 :: 每次导出，vcpkg生成的目录是带时间的（vcpkg-export-20250514-100442），所以每次都不一样。更新vcpkg的包时，需要修改CMakeList.txt中的路径
 ```
 
-3. linux下libmariadb的头文件在mariadb目录下，但通过vcpkg安装的却是在mysql上当下，因此需要进入刚导出的vcpkg目录，把`installed\x64-windows\include\mysql`拷贝为`mariadb`
+3. linux下libmariadb的头文件在mariadb目录下，但通过vcpkg安装的却是在mysql目录，因此需要进入刚导出的vcpkg目录，把`installed\x64-windows\include\mysql`拷贝为`mariadb`
 
 4. 用Visual Studio打开engine目录下的CMakeList.txt即可编译
 
@@ -107,7 +107,7 @@ CMake Error at scripts/cmake/vcpkg_download_distfile.cmake:84 (message):
 ## 单元测试
 ```bash
 cd MServer/shell
-./start.sh test --filter=string --skip=perf
+./start.sh test1 --filter=string --skip=perf
 
 # --filter参数是可选
 ```
@@ -150,7 +150,7 @@ cd MServer/shell
       "name": "master.exe (D:\\dev\\MServer\\server\\var\\master.exe)",
       "args": [
         "--node",
-        "test"
+        "test1"
       ]
     },
     {
@@ -160,7 +160,7 @@ cd MServer/shell
       "executable": "D:\\dev\\MServer\\server\\bin\\master.exe",
       "args": [
         "--node",
-        "test",
+        "test1",
         "--filter",
         "\"http local server test\""
       ],
@@ -173,7 +173,7 @@ cd MServer/shell
       "executable": "D:\\dev\\MServer\\server\\bin\\master.exe",
       "args": [
         "--node",
-        "game"
+        "game1"
       ],
       "workingDirectory": "D:\\dev\\MServer\\server\\var"
     },
@@ -200,6 +200,7 @@ reg add HKCU\Console /v VirtualTerminalLevel /t REG_DWORD /d 1
 :: reg delete HKCU\Console /v VirtualTerminalLevel
 ```
 
+# 常用操作备忘
 ## 更新submodule
 ```shell
 git submodule foreach git pull origin master
@@ -213,4 +214,10 @@ rm -rf .git/modules/engine/http-parser
 # 这个section并不是路径名，具体可以看.gitmodules里的名字
 git config -f .git/config --remove-section submodule.master/deps/http-parser
 git config -f .gitmodules --remove-section submodule.master/deps/http-parser
+```
+
+## 添加submodule
+命令：`git submodule add <url> <path>`，例如
+```
+git submodule add https://github.com/changnet/websocket-parser.git engine/deps/websocket-parser
 ```
