@@ -2,12 +2,14 @@
 ## 环境
 * Debian 12/Windows 10
 * GCC ([>= C++17](https://gcc.gnu.org/projects/cxx-status.html)) 或者 Visual Studio 2022
-* Lua (>= 5.3)
-* Mariadb(MySQL)
+* Lua (>= 5.5)
+* MariaDB(MySQL)
 * MongoDB
+* PostgreSQL
 
 注意
 * 功能仅在特定的系统下测试，其他发行版的Linux或者不同Windows版本可能需要适配。如果是更高版本，一般是运维脚本无法直接运行，主程序只要编译器和依赖库版本兼容都可运行
+* MariaDB、MongoDB、PostgreSQL可通过`CMakeLists.txt`控制开关，关闭后编译出的程序不再依赖对应的库，简化线上部署
 
 ## 下载
 ```shell
@@ -38,20 +40,27 @@ cd MServer/shell
 ```
 
 3. 安装MariaDB
-程序运行需要依赖MariaDB，执行以下脚本会安装MariaDB，并且创建一个用于测试的数据库帐号及数据库
+执行以下脚本会安装MariaDB，并且创建一个用于测试的数据库帐号及数据库
 ```shell
 cd MServer/shell
 ./mariadb.sh install
 ```
 
 4. 安装MongoDB
-程序运行需要依赖MongoDB，执行以下脚本会安装MongoDB，并且创建一个用于测试的数据库帐号及数据库
+执行以下脚本会安装MongoDB，并且创建一个用于测试的数据库帐号及数据库
 ```shell
 cd MServer/shell
 ./mongodb.sh install
 ```
 
-5. 编译主程序
+5. 安装PostgreSQL
+执行以下脚本会安装PostgreSQL，并且创建一个用于测试的数据库帐号及数据库
+```shell
+cd MServer/shell
+./postgresql.sh install
+```
+
+6. 编译主程序
 如果上面的依赖均已正确编译，则下面的指令应该会在master/bin目录编译出来一个master二进制文件
 ```shell
 cd MServer/shell
@@ -78,17 +87,19 @@ vcpkg install --x-manifest-root=.\project --x-install-root=.\engine\vcpkg_win
 vcpkg export --raw --x-manifest-root=.\project --x-install-root=.\engine\vcpkg_win --output-dir=.\engine\vcpkg_win_x64
 ```
 本项目使用manifest模式，可以不指定安装目录`x-install-root`，默认是安装到vcpkg.json所在目录。安装完成后，不直接使用安装目录，而是导出依赖包到engine下的vcpkg_win_x64目录。这样可以直接复制整个依赖目录，未安装`vcpkg`的机器可直接使用该目录编译、开发。
- 
+
 
 每次导出，vcpkg生成的目录是带时间的（vcpkg-export-20250514-100442），所以每次都不一样。更新vcpkg的包时，需要修改CMakeList.txt中的路径
 
 
-4. linux下libmariadb的头文件在mariadb目录下，但通过vcpkg安装的却是在mysql目录，因此需要进入刚导出的vcpkg目录，把`installed\x64-windows\include\mysql`拷贝为`installed\x64-windows\include\mariadb`
+linux下libmariadb的头文件在mariadb目录下，但通过vcpkg安装的却是在mysql目录，因此需要进入刚导出的vcpkg目录，把`installed\x64-windows\include\mysql`拷贝为`installed\x64-windows\include\mariadb`
 
-5. 用Visual Studio打开engine目录下的CMakeList.txt即可编译
+上面这些步骤，可通过`shell/vcpkg.bat`一键完成
+
+4. 用Visual Studio打开engine目录下的CMakeList.txt即可编译
 
 
-6. 当网络不好时，vcpkg可能无法下载依赖包，考虑使用代理。一般情况下，在设置系统http代理后，在power shell中运行的命令都会自动使用代理。如果使用Clash Verge等工具，在设置里开启系统代理即可。
+5. 当网络不好时，vcpkg可能无法下载依赖包，考虑使用代理。一般情况下，在设置系统http代理后，在power shell中运行的命令都会自动使用代理。如果使用Clash Verge等工具，在设置里开启系统代理即可。
 
 如果还是不行。尝试需要手动设置，这里以sock5代理为例：
 ```cmd
@@ -117,7 +128,10 @@ cd MServer/shell
 ```
 
 ## 运行
-服务器本身并不是一个纯粹的引擎，它本身带了一个例子的。可以用以下命令来开启测试：
+
+服务器的配置格式为`server\setting\setting_default.lua`，复制此配置到`server\var`目录下，改为正确的参数。
+
+服务器本身并不是一个纯粹的引擎，它本身带了一个例子，可以用以下命令来开启测试：
 ```shell
 cd MServer/shell
 ./start.sh game1
@@ -211,4 +225,9 @@ git config -f .gitmodules --remove-section submodule.master/deps/http-parser
 命令：`git submodule add <url> <path>`，例如
 ```
 git submodule add https://github.com/changnet/websocket-parser.git engine/deps/websocket-parser
+```
+
+## 同步submodule到上游最新
+```
+git submodule update --init --remote --force -- engine/deps/pbc
 ```
